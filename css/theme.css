@@ -114,160 +114,19 @@ body.platform.standalone::before {
   }
 }
 
-/* Hero Banner (Shown ONLY on main/home page) */
-.component.header-image.scgraz-hero-banner {
-  position: relative;
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  margin-right: calc(-50vw + 50%);
-  /* Clear the fixed navbar (which is taller than the platform's 97px body offset).
-     A negative margin here tucked the top of the banner — and Nikki's helmet —
-     behind the navbar. */
-  margin-top: 5px;
-  margin-bottom: 45px;
-  min-height: clamp(380px, 42vw, 540px);
-  overflow: hidden;
-  /* The negative-offset shadow fills the hairline gap between the fixed navbar
-     and the banner with the navbar colour, so the page background can't show
-     through. (An element's own box-shadow isn't clipped by overflow:hidden.) */
-  box-shadow:
-    0 -20px 0 var(--scg-nav-bg),
-    0 12px 40px rgba(0, 0, 0, 0.3);
+/* Home-page banner: the rendered image, with no overlays or effects */
+.scgraz-banner-image {
   display: block;
-}
-
-.hero-banner-inner {
-  position: relative;
-  width: 100%;
-  min-height: clamp(380px, 42vw, 540px);
-  display: flex;
-  align-items: center;
-}
-
-.hero-backdrop {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: url('../images/banner.jpg');
-  background-size: cover;
-  /* Keep the top of the banner visible when the hero is wider than the
-     1920x540 source image (cover would otherwise crop the helmet).
-     The 1px vertical offset aligns the cyan strip near the image's bottom. */
-  background-position: right 1px;
-  transform-origin: center top;
-  z-index: 1;
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.scgraz-hero-banner:hover .hero-backdrop {
-  transform: scale(1.02);
-}
-
-.hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(90deg, rgba(8,27,56,0.18) 0%, rgba(8,27,56,0.10) 45%, rgba(8,27,56,0.02) 80%, rgba(8,27,56,0) 100%);
-  z-index: 2;
-}
-
-.hero-content-wrapper {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: auto;
-  bottom: clamp(30px, 4vw, 50px);
-  z-index: 4;
-  width: 100%;
-  padding: 0 30px;
-}
-
-.hero-content {
-  position: relative;
-  isolation: isolate;
-  max-width: min(900px, 100%);
-  width: fit-content;
-  margin: 0 auto;
-  text-align: center;
-  padding: 24px 36px;
-}
-
-.hero-content::before {
-  content: "";
-  position: absolute;
-  inset: -8% -6%;
-  background: rgba(8, 27, 56, 0.4);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  -webkit-mask-image: radial-gradient(ellipse closest-side at center, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0.65) 60%, rgba(0, 0, 0, 0) 100%);
-  mask-image: radial-gradient(ellipse closest-side at center, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0.65) 60%, rgba(0, 0, 0, 0) 100%);
-  z-index: -1;
-  pointer-events: none;
+  width: 100vw;
+  max-width: none;
+  height: auto;
+  margin-left: calc(-50vw + 50%);
 }
 
 /* Footer Styling – match navbar background */
 .platform-footer,
 .platform-footer .platform-footer-content {
   background-color: var(--scg-nav-bg) !important;
-}
-
-/* Motto: "Ride on - Race on" (static, top right of the hero) */
-.moto-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: 0;
-  padding: 0;
-  border-radius: 0;
-  backdrop-filter: none;
-}
-
-.hero-motto-corner {
-  position: absolute;
-  top: clamp(18px, 2.4vw, 30px);
-  right: clamp(18px, 4vw, 48px);
-  z-index: 4;
-}
-
-.moto-text {
-  display: block;
-  text-align: center;
-  font-family: 'Permanent Marker', 'Comic Sans MS', cursive;
-  font-size: clamp(29px, 2.56vw, 38px);
-  font-weight: 400;
-  line-height: 1.05;
-  color: #000000;
-  letter-spacing: 0.3px;
-  white-space: nowrap;
-}
-
-/* Hero Title */
-.hero-title {
-  color: #FFFFFF;
-  margin: 0;
-  line-height: 1.15;
-}
-
-.hero-title-main {
-  display: block;
-  font-size: clamp(28px, 4.2vw, 48px);
-  font-weight: 900;
-  letter-spacing: -0.5px;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
-}
-
-.hero-title-sub {
-  display: block;
-  font-size: clamp(16px, 2vw, 22px);
-  font-weight: 400;
-  opacity: 0.92;
-  margin-top: 8px;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
 }
 
 /* Cards & Content Sections */
@@ -382,21 +241,4 @@ section.page-teaser-articles-list .page-section-header.container-fluid {
 .component.filter-sort-controls .label,
 .filter-sort-controls .label {
   color: var(--scg-secondary);
-}
-
-/* Responsive tweaks */
-@media (max-width: 768px) {
-  .component.header-image.scgraz-hero-banner {
-    min-height: 480px;
-  }
-  .hero-banner-inner {
-    min-height: 480px;
-  }
-  .hero-overlay {
-    background: linear-gradient(90deg, rgba(8,27,56,0.28) 0%, rgba(8,27,56,0.16) 55%, rgba(8,27,56,0.06) 100%);
-  }
-  .hero-content-wrapper {
-    padding: 0 18px;
-    bottom: 44px;
-  }
 }
